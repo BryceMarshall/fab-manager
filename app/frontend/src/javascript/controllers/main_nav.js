@@ -98,6 +98,12 @@ Application.Controllers.controller('MainNavController', ['$scope', 'settingsProm
       linkIcon: 'calendar',
       authorizedRoles: ['admin', 'manager']
     },
+    {
+      state: 'app.admin.closures',
+      linkText: 'app.public.common.manage_closures',
+      linkIcon: 'calendar-times-o',
+      authorizedRoles: ['admin', 'manager']
+    },
     $scope.$root.modules.machines && {
       state: 'app.admin.machines_list',
       linkText: 'app.public.common.manage_the_machines',

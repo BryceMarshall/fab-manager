@@ -574,6 +574,7 @@ en:
     machine: "This machine is disabled"
     reservable: "This machine is not reservable"
     blocked_by_another_reservation: "This slot is blocked by another reservation"
+    closed_period: "The shop is closed during this period"
   cart_validation:
     select_user: "Please select a user before continuing"
   settings:

@@ -287,6 +287,16 @@ export const dodocSettings = [
   'dodoc_api_key'
 ] as const;
 
+export const closuresSettings = [
+  'closure_periods'
+] as const;
+
+export interface ClosurePeriod {
+  start_date: string; // YYYY-MM-DD
+  end_date:   string; // YYYY-MM-DD
+  reason:     string;
+}
+
 export const allSettings = [
   ...homePageSettings,
   ...privacyPolicySettings,
@@ -316,7 +326,8 @@ export const allSettings = [
   ...trainingsSettings,
   ...machinesSettings,
   ...eventsSettings,
-  ...dodocSettings
+  ...dodocSettings,
+  ...closuresSettings
 ] as const;
 
 export type SettingName = typeof allSettings[number];

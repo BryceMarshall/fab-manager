@@ -49,6 +49,7 @@ fr:
         #left menu (admin)
         trainings_monitoring: "Formations"
         manage_the_calendar: "Agenda"
+        manage_closures: "Fermetures"
         manage_the_users: "Utilisateurs"
         manage_the_invoices: "Factures"
         subscriptions_and_prices: "Abonnements & Tarifs"

@@ -859,6 +859,22 @@ en:
         extended_price_successfully_updated: "The extended price was successfully updated."
       plans_categories:
         manage_plans_categories: "Manage plans' categories"
+      closures:
+        manage_closures: "Closure periods"
+        intro: "Block all bookings (machines, spaces, trainings, events) during the listed date ranges. Useful for holidays, maintenance days, and shop closures."
+        start: "Start date"
+        end: "End date"
+        reason: "Reason"
+        reason_placeholder: "e.g. Winter break"
+        add: "Add closure"
+        save: "Save"
+        remove: "Remove"
+        none: "No closure periods defined."
+        saved: "Closure periods updated."
+        load_failed: "Could not load closure periods."
+        save_failed: "Could not save closure periods."
+        dates_required: "Row {{ROW}}: both start and end dates are required."
+        end_before_start: "Row {{ROW}}: end date must be on or after start date."
       plan_categories_list:
         categories_list: "List of the plan's categories"
         no_categories: "No categories"

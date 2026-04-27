@@ -859,6 +859,22 @@ fr:
         extended_price_successfully_updated: "Le prix étendu a bien été mis à jour."
       plans_categories:
         manage_plans_categories: "Gérer les catégories des formules d'abonnement"
+      closures:
+        manage_closures: "Périodes de fermeture"
+        intro: "Bloquez toutes les réservations (machines, espaces, formations, événements) pendant les périodes ci-dessous. Utile pour les jours fériés, les jours de maintenance et les fermetures de l'atelier."
+        start: "Date de début"
+        end: "Date de fin"
+        reason: "Motif"
+        reason_placeholder: "ex. Vacances d'hiver"
+        add: "Ajouter une fermeture"
+        save: "Enregistrer"
+        remove: "Supprimer"
+        none: "Aucune période de fermeture définie."
+        saved: "Périodes de fermeture mises à jour."
+        load_failed: "Impossible de charger les périodes de fermeture."
+        save_failed: "Impossible d'enregistrer les périodes de fermeture."
+        dates_required: "Ligne {{ROW}} : la date de début et la date de fin sont requises."
+        end_before_start: "Ligne {{ROW}} : la date de fin doit être postérieure ou égale à la date de début."
       plan_categories_list:
         categories_list: "Liste des catégories des formules d'abonnement"
         no_categories: "Pas de catégories"

@@ -213,6 +213,7 @@ module SettingsHelper
     dodoc_projects_module
     dodoc_title
     dodoc_api_key
+    closure_periods
   ].freeze
 end
 # rubocop:enable Metrics/ModuleLength

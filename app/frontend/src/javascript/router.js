@@ -946,6 +946,17 @@ angular.module('application.router', ['ui.router'])
         }
       })
 
+      // closure periods (facility-wide blackout dates)
+      .state('app.admin.closures', {
+        url: '/admin/closures',
+        views: {
+          'main@': {
+            templateUrl: '/admin/closures/index.html',
+            controller: 'ClosurePeriodsController'
+          }
+        }
+      })
+
       // coupons
       .state('app.admin.coupons_new', {
         url: '/admin/coupons/new',

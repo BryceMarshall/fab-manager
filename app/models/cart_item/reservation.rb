@@ -283,6 +283,11 @@ class CartItem::Reservation < CartItem::BaseItem
       return false
     end
 
+    if !operator.privileged? && ClosurePeriodsService.covers_slot?(slot)
+      errors.add(:slot, I18n.t('cart_item_validation.closed_period'))
+      return false
+    end
+
     unless operator.privileged?
       if reservable_type == "Space"
         space = reservable

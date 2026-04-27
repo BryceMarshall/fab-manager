@@ -41,7 +41,8 @@ class Availabilities::AvailabilitiesService
     if @level == 'slot'
       slots = availabilities.map(&:slots).flatten
       blocked_slots = Slots::InterblockingService.new.blocked_slots_for_machines(machines, slots)
-      flag_or_remove_blocked_slots(slots, blocked_slots, @current_user)
+      slots = flag_or_remove_blocked_slots(slots, blocked_slots, @current_user)
+      apply_closure_periods(slots, @current_user)
     else
       availabilities
     end
@@ -62,7 +63,8 @@ class Availabilities::AvailabilitiesService
       slots = availabilities.map(&:slots).flatten
 
       blocked_slots = Slots::InterblockingService.new.blocked_slots_for_spaces(spaces, slots)
-      flag_or_remove_blocked_slots(slots, blocked_slots, @current_user)
+      slots = flag_or_remove_blocked_slots(slots, blocked_slots, @current_user)
+      apply_closure_periods(slots, @current_user)
     else
       availabilities
     end
@@ -80,7 +82,8 @@ class Availabilities::AvailabilitiesService
     availabilities = availabilities(tr_availabilities, 'training', user, window[:start], window[:end])
 
     if @level == 'slot'
-      availabilities.map(&:slots).flatten
+      slots = availabilities.map(&:slots).flatten
+      apply_closure_periods(slots, @current_user)
     else
       availabilities
     end
@@ -97,7 +100,8 @@ class Availabilities::AvailabilitiesService
     availabilities = availabilities(ev_availabilities, 'event', user, window[:start], window[:end])
 
     if @level == 'slot'
-      availabilities.map(&:slots).flatten
+      slots = availabilities.map(&:slots).flatten
+      apply_closure_periods(slots, @current_user)
     else
       availabilities
     end
@@ -148,5 +152,19 @@ class Availabilities::AvailabilitiesService
       slots -= blocked_slots
     end
     slots
+  end
+
+  # Hide slots that fall inside a facility-wide closure period from members,
+  # and flag (but keep) those slots for admins/managers so they can override-book.
+  def apply_closure_periods(slots, user)
+    closed = slots.select { |s| ClosurePeriodsService.covers_slot?(s) }
+    return slots if closed.empty?
+
+    if user&.privileged?
+      closed.each { |s| s.is_blocked = true }
+      slots
+    else
+      slots - closed
+    end
   end
 end

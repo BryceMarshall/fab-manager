@@ -750,3 +750,5 @@ Setting.set('birthday_required', true) unless Setting.find_by(name: 'birthday_re
 
 Setting.set('dodoc_projects_module', false) unless Setting.find_by(name: 'dodoc_projects_module').try(:value)
 Setting.set('dodoc_title', 'DoDoc') unless Setting.find_by(name: 'dodoc_title').try(:value)
+
+Setting.set('closure_periods', '[]') unless Setting.find_by(name: 'closure_periods').try(:value)
